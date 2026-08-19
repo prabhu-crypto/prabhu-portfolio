@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prabhu P — Lead Medical Scribe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#122531;
+    --paper:#f5f7f5;
+    --paper-alt:#eaeeec;
+    --card:#ffffff;
+    --teal:#1f8a7a;
+    --teal-deep:#146157;
+    --amber:#dc9c3a;
+    --slate:#54626d;
+    --slate-light:#8a97a0;
+    --line:rgba(18,37,49,0.13);
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'IBM Plex Sans', -apple-system, sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--teal);color:#fff;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,247,245,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--mono);font-size:13px;letter-spacing:.08em;
+    display:flex;align-items:center;gap:10px;color:var(--ink);
+  }
+  .nav-mark .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 3px rgba(31,138,122,0.18);
+  }
+  .nav-links{display:flex;gap:30px;font-size:14px;}
+  .nav-links a{
+    color:var(--slate);position:relative;padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--teal-deep);}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--teal);transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  @media (max-width:680px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 40px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--teal-deep);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--teal-deep);}
+  h1.name{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(46px,7vw,88px);line-height:0.98;letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .role{
+    font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(19px,2.4vw,26px);color:var(--teal-deep);
+    margin-top:16px;
+  }
+  .hero-desc{
+    max-width:480px;color:var(--slate);font-size:15.5px;margin-top:22px;
+  }
+  .hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:13px;letter-spacing:.03em;
+    padding:13px 22px;border-radius:2px;border:1px solid var(--ink);
+    transition:all .2s ease;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-solid{background:var(--ink);color:var(--paper);}
+  .btn-solid:hover{background:var(--teal-deep);border-color:var(--teal-deep);}
+  .btn-ghost{color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+
+  .vitals-card{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:26px 26px 20px;box-shadow:0 24px 48px -32px rgba(18,37,49,0.35);
+  }
+  .vitals-card .vlabel{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--slate-light);
+    display:flex;justify-content:space-between;border-bottom:1px solid var(--line);
+    padding-bottom:12px;margin-bottom:16px;
+  }
+  .vstat{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;}
+  .vstat + .vstat{border-top:1px dashed var(--line);}
+  .vstat .vnum{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);}
+  .vstat .vtag{font-family:var(--mono);font-size:11.5px;color:var(--slate);text-align:right;}
+
+  /* EKG line */
+  .ekg{width:100%;height:64px;margin-top:44px;overflow:hidden;}
+  .ekg svg{width:100%;height:100%;display:block;}
+  .ekg path{
+    fill:none;stroke:var(--teal);stroke-width:1.6;
+    stroke-dasharray:1400;stroke-dashoffset:1400;
+    animation:draw 2.8s ease-out forwards, pulse 3.2s ease-in-out 2.8s infinite;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes pulse{
+    0%,100%{opacity:1;} 50%{opacity:.55;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:86px 0;border-top:1px solid var(--line);}
+  .sec-head{
+    display:flex;align-items:baseline;gap:16px;margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .sec-num{font-family:var(--mono);font-size:12.5px;color:var(--teal-deep);}
+  .sec-title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.4vw,38px);
+  }
+  .sec-line{flex:1;height:1px;background:var(--line);min-width:60px;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .about-grid p{color:var(--slate);font-size:15.5px;margin-bottom:16px;}
+  .about-grid p:last-child{margin-bottom:0;}
+  .about-grid .lead{
+    font-family:var(--serif);font-size:21px;line-height:1.5;color:var(--ink);
+    font-weight:500;
+  }
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;gap:24px;} }
+
+  /* ---------- EXPERIENCE (chart timeline) ---------- */
+  .chart{position:relative;padding-left:36px;}
+  .chart::before{
+    content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;
+    background:var(--line);
+  }
+  .entry{position:relative;padding-bottom:38px;}
+  .entry:last-child{padding-bottom:0;}
+  .entry .tick{
+    position:absolute;left:-36px;top:5px;width:11px;height:11px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--slate-light);
+  }
+  .entry.current .tick{border-color:var(--amber);background:var(--amber);
+    box-shadow:0 0 0 4px rgba(220,156,58,0.22);}
+  .entry .when{
+    font-family:var(--mono);font-size:12px;color:var(--slate-light);
+    letter-spacing:.03em;margin-bottom:6px;display:flex;gap:10px;align-items:center;
+  }
+  .entry.current .when{color:var(--amber);}
+  .flag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+    background:rgba(220,156,58,0.14);color:var(--amber);
+    padding:2px 7px;border-radius:2px;
+  }
+  .entry .role-title{
+    font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink);
+  }
+  .entry .org{font-size:14.5px;color:var(--teal-deep);margin-top:2px;font-weight:500;}
+  .entry .note{color:var(--slate);font-size:14.5px;margin-top:8px;max-width:600px;}
+
+  /* ---------- EXPERTISE ---------- */
+  .expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);}
+  .exp-block{background:var(--paper);padding:28px 26px;}
+  .exp-block h3{
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--slate-light);margin-bottom:16px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;
+    color:var(--ink);background:var(--card);
+  }
+  .exp-block ul{list-style:none;font-size:13.5px;color:var(--slate);}
+  .exp-block ul li{padding:4px 0;display:flex;justify-content:space-between;gap:10px;}
+  .exp-block ul li span:first-child{color:var(--ink);font-weight:500;}
+  @media (max-width:760px){ .expertise-grid{grid-template-columns:1fr;} }
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .ach-list{display:grid;gap:0;}
+  .ach{
+    display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .ach:first-child{padding-top:0;}
+  .ach:last-child{border-bottom:none;}
+  .ach .mark{font-family:var(--serif);font-size:26px;color:var(--teal);font-style:italic;}
+  .ach p{color:var(--slate);font-size:15px;}
+
+  /* ---------- EDUCATION ---------- */
+  table.record{width:100%;border-collapse:collapse;font-size:14px;}
+  table.record thead th{
+    text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--slate-light);font-weight:500;
+    padding:0 14px 14px;border-bottom:1px solid var(--ink);
+  }
+  table.record tbody td{
+    padding:16px 14px;border-bottom:1px solid var(--line);color:var(--slate);
+    vertical-align:top;
+  }
+  table.record tbody td:first-child{color:var(--ink);font-weight:500;}
+  table.record tbody td:last-child{
+    font-family:var(--mono);color:var(--teal-deep);white-space:nowrap;
+  }
+  .record-wrap{overflow-x:auto;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start;
+  }
+  .contact-lead{
+    font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);font-weight:600;
+    line-height:1.25;
+  }
+  .contact-lead em{color:var(--teal-deep);font-style:italic;}
+  .contact-list{margin-top:28px;}
+  .contact-list a, .contact-list div{
+    display:block;padding:14px 0;border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .contact-list .clabel{
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--slate-light);display:block;margin-bottom:4px;
+  }
+  .lang-card{
+    background:var(--card);border:1px solid var(--line);padding:26px;border-radius:3px;
+  }
+  .lang-card h3{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--slate-light);margin-bottom:14px;
+  }
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;gap:32px;} }
+
+  footer{
+    padding:34px 0;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--slate-light);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ekg path{animation:none;stroke-dashoffset:0;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+  @media (max-width:640px){
+    .hero-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span> PRABHU&nbsp;P</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;padding-top:88px;">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Clinical Documentation Specialist</div>
+        <h1 class="name">Prabhu P</h1>
+        <div class="role">Lead Medical Scribe — Team Leader</div>
+        <p class="hero-desc">Seven-plus years documenting patient encounters at the point of care, now leading a team of scribes. I turn fast-moving clinical conversations into clean, accurate charts across ENT, OBGYN, Internal Medicine and Orthopedics.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="mailto:prabhu0729@gmail.com">Email Prabhu</a>
+          <a class="btn btn-ghost" href="tel:+919941915358">Call +91 99419 15358</a>
+        </div>
+      </div>
+      <div class="vitals-card">
+        <div class="vlabel"><span>Patient Chart</span><span>Vitals — Career</span></div>
+        <div class="vstat"><span class="vnum">7+</span><span class="vtag">Years in medical scribing</span></div>
+        <div class="vstat"><span class="vnum">4</span><span class="vtag">Clinical specialties covered</span></div>
+        <div class="vstat"><span class="vnum">4</span><span class="vtag">EHR / EMR systems used</span></div>
+        <div class="vstat"><span class="vnum">1.5</span><span class="vtag">Years leading a scribe team</span></div>
+      </div>
+    </div>
+    <div class="ekg">
+      <svg viewBox="0 0 1000 64" preserveAspectRatio="none">
+        <path d="M0,32 L120,32 L150,32 L165,10 L180,54 L195,32 L230,32 L260,32 L280,20 L300,44 L320,32 L400,32 L430,32 L450,6 L468,58 L486,32 L520,32 L600,32 L630,32 L650,20 L670,44 L690,32 L760,32 L790,32 L810,10 L828,54 L846,32 L880,32 L1000,32"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">About</h2><span class="sec-line"></span></div>
+    <div class="about-grid">
+      <p class="lead">A career built at the elbow of physicians — capturing every detail of the encounter so the doctor can stay focused on the patient, not the keyboard.</p>
+      <div>
+        <p>Prabhu has spent his career inside the exam room and the EHR at once — scribing live patient encounters, then shaping them into charts that hold up to clinical and billing scrutiny. What started as a trainee role at S10 Healthcare Solutions grew into leading a team of scribes at ScribeEMR Systems.</p>
+        <p>He's worked longest in ENT, OBGYN and Internal Medicine, with working knowledge of Orthopedics, and is comfortable moving between Allscripts, NextGen, EPIC and eCW. On non-clinical days he mentors newer scribes and covers documentation gaps across the team — the same habit of quiet reliability that's kept providers requesting him by name.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="reveal">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Experience</h2><span class="sec-line"></span></div>
+    <div class="chart">
+
+      <div class="entry current">
+        <div class="tick"></div>
+        <div class="when">Apr 2022 — Present <span class="flag">Current</span></div>
+        <div class="role-title">Lead Scribe (Team Leader)</div>
+        <div class="org">ScribeEMR Systems Private Limited</div>
+        <div class="note">Manages and assigns tasks across a team of scribes, backstops documentation gaps, and mentors newer team members during non-clinical hours.</div>
+      </div>
+
+      <div class="entry">
+        <div class="tick"></div>
+        <div class="when">Apr 2021 — Apr 2022</div>
+        <div class="role-title">Executive Medical Scribe</div>
+        <div class="org">ScribeEMR Systems Private Limited</div>
+        <div class="note">Scribed for an OBGYN provider for over 1.5 years, building a documentation style the provider specifically valued; won a best team performer award in this role.</div>
+      </div>
+
+      <div class="entry">
+        <div class="tick"></div>
+        <div class="when">Dec 2019 — Apr 2021</div>
+        <div class="role-title">Senior Client Partner</div>
+        <div class="org">Access Healthcare Services Private Limited</div>
+        <div class="note">Owned the documentation relationship for assigned clients, maintaining accuracy and turnaround standards through a period of remote-care growth.</div>
+      </div>
+
+      <div class="entry">
+        <div class="tick"></div>
+        <div class="when">Aug 2017 — Dec 2019</div>
+        <div class="role-title">Senior Health Information Analyst</div>
+        <div class="org">S10 Healthcare Solutions Limited</div>
+        <div class="note">Progressed into a senior analyst role after building a strong rapport with his first assigned provider, who requested continuity of service.</div>
+      </div>
+
+      <div class="entry">
+        <div class="tick"></div>
+        <div class="when">May 2016 — Aug 2017</div>
+        <div class="role-title">Health Information Analyst</div>
+        <div class="org">S10 Healthcare Solutions Limited</div>
+        <div class="note">Handled live scribing for US-based providers, expanding from foundational documentation work into specialty-specific charting.</div>
+      </div>
+
+      <div class="entry">
+        <div class="tick"></div>
+        <div class="when">Nov 2015 — May 2016</div>
+        <div class="role-title">Junior Health Information Analyst</div>
+        <div class="org">S10 Healthcare Solutions Limited</div>
+        <div class="note">Built core scribing fundamentals — encounter structure, terminology and EHR workflow — under senior supervision.</div>
+      </div>
+
+      <div class="entry">
+        <div class="tick"></div>
+        <div class="when">Jul 2015 — Nov 2015</div>
+        <div class="role-title">Trainee Health Information Analyst</div>
+        <div class="org">S10 Healthcare Solutions Limited</div>
+        <div class="note">Entered the medical scribing field, training on documentation standards and EHR fundamentals straight out of college.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise" class="reveal">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Expertise</h2><span class="sec-line"></span></div>
+    <div class="expertise-grid">
+      <div class="exp-block">
+        <h3>Clinical Specialties</h3>
+        <div class="chips">
+          <span class="chip">ENT</span>
+          <span class="chip">OBGYN</span>
+          <span class="chip">Internal Medicine</span>
+          <span class="chip">Orthopedics</span>
+        </div>
+      </div>
+      <div class="exp-block">
+        <h3>EHR / EMR Systems</h3>
+        <div class="chips">
+          <span class="chip">Allscripts</span>
+          <span class="chip">NextGen</span>
+          <span class="chip">EPIC</span>
+          <span class="chip">eCW</span>
+        </div>
+      </div>
+      <div class="exp-block">
+        <h3>Tools &amp; Applications</h3>
+        <div class="chips">
+          <span class="chip">Microsoft Office</span>
+          <span class="chip">VMware Workstation</span>
+          <span class="chip">WPS</span>
+          <span class="chip">Photoshop</span>
+          <span class="chip">Visual Studio</span>
+          <span class="chip">NetBeans</span>
+        </div>
+      </div>
+      <div class="exp-block">
+        <h3>Operating Systems</h3>
+        <div class="chips">
+          <span class="chip">Windows 10</span>
+          <span class="chip">Windows 8</span>
+          <span class="chip">Windows 7</span>
+          <span class="chip">Windows XP</span>
+        </div>
+      </div>
+      <div class="exp-block">
+        <h3>Programming Basics</h3>
+        <div class="chips">
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">C# .NET</span>
+          <span class="chip">HTML</span>
+        </div>
+      </div>
+      <div class="exp-block">
+        <h3>IT Foundations</h3>
+        <div class="chips">
+          <span class="chip">A+ Hardware</span>
+          <span class="chip">N+ Networking</span>
+          <span class="chip">CCNA</span>
+          <span class="chip">MCSA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="reveal">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Achievements</h2><span class="sec-line"></span></div>
+    <div class="ach-list">
+      <div class="ach"><div class="mark">”</div><p>Retained by his first client provider for roughly four years, until his resignation — the provider declined every offer to change scribes.</p></div>
+      <div class="ach"><div class="mark">”</div><p>After her facility stopped offering scribe service, the OBGYN provider he supported for 1.5 years said she'd want him back if it ever resumed.</p></div>
+      <div class="ach"><div class="mark">”</div><p>Promoted to Team Leader within a year of joining ScribeEMR, based on performance.</p></div>
+      <div class="ach"><div class="mark">”</div><p>Won a Best Team Performer award while working as an Executive Medical Scribe.</p></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Education</h2><span class="sec-line"></span></div>
+    <div class="record-wrap">
+      <table class="record">
+        <thead>
+          <tr><th>Institution</th><th>Qualification</th><th>Affiliation</th><th>Year</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S.K.R. Engineering College</td>
+            <td>B.Tech — Information Technology</td>
+            <td>Anna University</td>
+            <td>2014</td>
+            <td>65%</td>
+          </tr>
+          <tr>
+            <td>St. Joseph Anglo Indian Boys Higher Secondary School</td>
+            <td>HSC</td>
+            <td>State Board</td>
+            <td>2010</td>
+            <td>64%</td>
+          </tr>
+          <tr>
+            <td>St. Joseph Anglo Indian Boys Higher Secondary School</td>
+            <td>SSLC</td>
+            <td>State Board</td>
+            <td>2008</td>
+            <td>70%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Contact</h2><span class="sec-line"></span></div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-lead">Open to conversations about <em>scribing leadership</em>, clinical documentation and EHR-heavy roles.</div>
+        <div class="contact-list">
+          <a href="mailto:prabhu0729@gmail.com"><span class="clabel">Email</span>prabhu0729@gmail.com</a>
+          <a href="tel:+919941915358"><span class="clabel">Phone</span>+91 99419 15358</a>
+          <div><span class="clabel">Location</span>131, Bricklin Road, Otteri, Chennai – 600012</div>
+        </div>
+      </div>
+      <div class="lang-card">
+        <h3>Known Languages</h3>
+        <div class="chips">
+          <span class="chip">English</span>
+          <span class="chip">Tamil</span>
+        </div>
+        <h3 style="margin-top:22px;">Personal</h3>
+        <div style="font-size:14px;color:var(--slate);line-height:2;">
+          Date of Birth: 09 Dec 1992<br>
+          Based in: Chennai, Tamil Nadu
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Prabhu P — Lead Medical Scribe</span>
+  <span>Chennai, Tamil Nadu, India</span>
+</footer>
+
+<script>
+  // scroll reveal
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
